@@ -1,0 +1,40 @@
+{
+  "name": "lupine-template-fullstack-note",
+  "version": "0.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "apps/*/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "lupine-build --env=.env.development --dev=1 --cmd=start-dev",
+    "build": "lupine-build --env=.env.production --dev=0 --obfuscate=0",
+    "start-dev": "node dist/server_root/server/server-loader.js --env=.env.development",
+    "start-production": "node dist/server_root/server/server-loader.js --env=.env.production",
+    "native": "lupine-native",
+    "bump": "lupine-native bump --app=lupine-template-fullstack-note",
+    "icons": "lupine-native icons --app=lupine-template-fullstack-note",
+    "build-android": "lupine-native android --release --app=lupine-template-fullstack-note",
+    "run-android": "lupine-native android --install --run --app=lupine-template-fullstack-note",
+    "run-ios": "lupine-native ios --install --run --app=lupine-template-fullstack-note",
+    "run-mac": "lupine-native macos --run --app=lupine-template-fullstack-note",
+    "run-exe": "lupine-native windows --run --app=lupine-template-fullstack-note",
+    "release": "lupine-build --env=.env.production --dev=0 --obfuscate=0 --release=dist/release/lupine-template-fullstack-note",
+    "format": "prettier --write \"**/*.{js,json,css,scss,md,html,yaml,ts,jsx,tsx}\"",
+    "cp-docs": "node dev/cp-folder.js dist/server_root/lupine-template-fullstack-note_web/lupine-template-fullstack-note docs"
+  },
+  "dependencies": {
+    "lupine.api": "^1.3.1",
+    "lupine.core": "^1.1.2",
+    "lupine.web": "^1.3.1",
+    "lupine.web.components": "^1.3.2",
+    "lupine.native.core": "^1.1.1",
+    "lupine.native.components": "^1.1.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "@types/node": "^22.10.5",
+    "prettier": "^2.7.1"
+  }
+}
